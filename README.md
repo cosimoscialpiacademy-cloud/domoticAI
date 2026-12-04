@@ -60,8 +60,11 @@ la voce, Telegram, la posta.
 
 ## Come provarlo per la prima volta con la presa vera (anche oggi, non serve ancora il Pi)
 
-Puoi fare questa prova su qualunque computer di casa già collegato alla stessa rete Wi-Fi della presa (serve
-solo Docker): poi quando arriva il Raspberry Pi 5 sposti la stessa cartella lì e resta acceso per sempre.
+L'integrazione Tuya di Home Assistant passa dal cloud di Tuya, non da una connessione diretta alla presa:
+**non serve che il computer sia sulla stessa rete Wi-Fi della presa**, basta che entrambi abbiano internet.
+Puoi fare questa prova anche da un Mac su una rete completamente diversa (es. Starlink) mentre la presa resta
+sul Wi-Fi di casa — serve solo Docker. Quando arriva il Raspberry Pi 5 sposti la stessa cartella lì, a casa,
+e resta acceso per sempre (lì sì che dovrà stare sulla rete di casa, per la voce e per restare sempre attivo).
 
 1. **Clona questo repository** sul computer che useragli, e vai nella cartella.
 2. **Account Tuya IoT** (gratuito, serve per collegare la presa LSC Smart Connect a Home Assistant):
