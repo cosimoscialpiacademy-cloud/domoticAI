@@ -1,0 +1,12 @@
+# domoticAI - registro dei dispositivi che Jarvis può comandare.
+#
+# Copia questo file in dispositivi.yaml e per ogni dispositivo scrivi come lo chiami tu (in italiano,
+# come lo diresti a voce) e il suo entity_id in Home Assistant.
+#
+# Per trovare l'entity_id: in Home Assistant vai su Impostazioni -> Dispositivi e servizi -> Entità,
+# oppure Strumenti per sviluppatori -> Stati. L'integrazione Tuya crea entity_id come "switch.presa_soggiorno".
+#
+# Esempio per una presa LSC Smart Connect (Action) collegata via integrazione Tuya:
+dispositivi:
+  - nome: presa soggiorno
+    entity_id: switch.presa_soggiorno

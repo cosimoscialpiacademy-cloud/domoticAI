@@ -1,0 +1,29 @@
+# domoticAI sul Raspberry Pi: Home Assistant (controlla i dispositivi veri) + Jarvis (il cervello che ci parla).
+#
+# Primo avvio:
+#   docker compose up -d homeassistant      # apri http://<ip-del-pi>:8123, crea l'utente, aggiungi l'integrazione Tuya
+#   docker compose up -d jarvis              # dopo aver compilato .env (vedi .env.example) e config/dispositivi.yaml
+#
+# network_mode: host su Home Assistant serve per trovare i dispositivi Tuya/Zigbee sulla rete di casa (mDNS/UDP).
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./ha-config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    network_mode: host
+
+  jarvis:
+    build: .
+    container_name: jarvis
+    env_file: .env
+    volumes:
+      - ./config:/app/config
+      - ./dati:/app/dati
+    ports:
+      - "8765:8765"
+    restart: unless-stopped
+    depends_on:
+      - homeassistant
