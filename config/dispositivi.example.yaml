@@ -4,9 +4,12 @@
 # come lo diresti a voce) e il suo entity_id in Home Assistant.
 #
 # Per trovare l'entity_id: in Home Assistant vai su Impostazioni -> Dispositivi e servizi -> Entità,
-# oppure Strumenti per sviluppatori -> Stati. L'integrazione Tuya crea entity_id come "switch.presa_soggiorno".
-#
-# Esempio per una presa LSC Smart Connect (Action) collegata via integrazione Tuya:
+# oppure Strumenti per sviluppatori -> Stati. L'integrazione Tuya crea entity_id come "switch.presa_soggiorno"
+# per le prese e "light.lampadina_salotto" per le lampadine LSC Smart Connect (Action).
 dispositivi:
   - nome: presa soggiorno
     entity_id: switch.presa_soggiorno
+  - nome: lampadina salotto
+    entity_id: light.lampadina_salotto
+  - nome: lampadina camera
+    entity_id: light.lampadina_camera
