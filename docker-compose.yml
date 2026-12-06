@@ -1,10 +1,13 @@
-# domoticAI sul Raspberry Pi: Home Assistant (controlla i dispositivi veri) + Jarvis (il cervello che ci parla).
+# Casa Hermes - passo 1 del collaudo: solo Home Assistant.
 #
-# Primo avvio:
-#   docker compose up -d homeassistant      # apri http://<ip-del-pi>:8123, crea l'utente, aggiungi l'integrazione Tuya
-#   docker compose up -d jarvis              # dopo aver compilato .env (vedi .env.example) e config/dispositivi.yaml
+# Questo file non installa Hermes, non tocca il router e non contiene credenziali.
+# Hermes va su un processo o container separato (passo 4), seguendo solo la documentazione Nous Research.
 #
-# network_mode: host su Home Assistant serve per trovare i dispositivi Tuya/Zigbee sulla rete di casa (mDNS/UDP).
+# Verifica prima di avviare:   docker compose config
+# Avvio:                       docker compose up -d
+# Poi apri http://<ip-dell-host>:8123 dalla rete locale e crea l'utente di Home Assistant.
+#
+# Riferimento: https://www.home-assistant.io/installation/linux#install-home-assistant-container
 services:
   homeassistant:
     container_name: homeassistant
@@ -12,18 +15,11 @@ services:
     volumes:
       - ./ha-config:/config
       - /etc/localtime:/etc/localtime:ro
+    environment:
+      TZ: Europe/Rome
     restart: unless-stopped
+    # network_mode: host serve a Home Assistant per trovare i dispositivi sulla rete di casa (mDNS, e in futuro Matter).
+    # Non apre nulla verso internet: l'accesso da fuori casa passa da una VPN privata, mai da porte inoltrate sul router.
     network_mode: host
-
-  jarvis:
-    build: .
-    container_name: jarvis
-    env_file: .env
-    volumes:
-      - ./config:/app/config
-      - ./dati:/app/dati
-    ports:
-      - "8765:8765"
-    restart: unless-stopped
-    depends_on:
-      - homeassistant
+    # "privileged: true" della documentazione ufficiale serve solo per dongle USB/Bluetooth: non servono per partire,
+    # quindi resta fuori.
