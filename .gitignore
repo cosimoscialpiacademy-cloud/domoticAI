@@ -1,3 +1,5 @@
 # Dati e configurazione di Home Assistant: restano solo sull'host, mai su GitHub (contengono token e credenziali).
 ha-config/
 .env
+__pycache__/
+*.pyc
